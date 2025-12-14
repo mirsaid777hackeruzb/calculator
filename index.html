@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black flex justify-center items-center h-screen">
+
+  <div class="w-[320px] bg-black p-5 rounded-[40px]">
+    <div id="display" class="text-white text-right text-[60px] mb-4">0</div>
+
+    <div class="grid grid-cols-4 gap-3">
+      <button data-action="clear" class="btn gray">AC</button>
+      <button data-action="sign" class="btn gray">±</button>
+      <button data-action="percent" class="btn gray">%</button>
+      <button data-op="/" class="btn orange">÷</button>
+
+      <button data-num="7" class="btn dark">7</button>
+      <button data-num="8" class="btn dark">8</button>
+      <button data-num="9" class="btn dark">9</button>
+      <button data-op="*" class="btn orange">×</button>
+
+      <button data-num="4" class="btn dark">4</button>
+      <button data-num="5" class="btn dark">5</button>
+      <button data-num="6" class="btn dark">6</button>
+      <button data-op="-" class="btn orange">−</button>
+
+      <button data-num="1" class="btn dark">1</button>
+      <button data-num="2" class="btn dark">2</button>
+      <button data-num="3" class="btn dark">3</button>
+      <button data-op="+" class="btn orange">+</button>
+
+      <button data-num="0" class="btn dark col-span-2 text-left pl-6">0</button>
+      <button data-num="." class="btn dark">.</button>
+      <button data-action="equals" class="btn orange">=</button>
+    </div>
+  </div>
+
+  <style>
+    .btn {
+      height: 65px;
+      border-radius: 9999px;
+      font-size: 26px;
+    }
+    .gray { background:#a5a5a5; color:black }
+    .dark { background:#333; color:white }
+    .orange { background:#ff9f0a; color:white }
+  </style>
+
+  <script>
+    const display = document.getElementById("display");
+    let current = "";
+    let operator = "";
+    let first = null;
+
+    document.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.num !== undefined) {
+          current += btn.dataset.num;
+          display.textContent = current;
+        }
+
+        if (btn.dataset.op) {
+          first = parseFloat(current);
+          operator = btn.dataset.op;
+          current = "";
+        }
+
+        if (btn.dataset.action === "clear") {
+          current = "";
+          operator = "";
+          first = null;
+          display.textContent = "0";
+        }
+
+        if (btn.dataset.action === "sign") {
+          current = (-parseFloat(current)).toString();
+          display.textContent = current;
+        }
+
+        if (btn.dataset.action === "percent") {
+          current = (parseFloat(current) / 100).toString();
+          display.textContent = current;
+        }
+
+        if (btn.dataset.action === "equals") {
+          const second = parseFloat(current);
+          let result = 0;
+
+          if (operator === "+") result = first + second;
+          if (operator === "-") result = first - second;
+          if (operator === "*") result = first * second;
+          if (operator === "/") result = second === 0 ? "Error" : first / second;
+
+          display.textContent = result;
+          current = result.toString();
+          operator = "";
+          first = null;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
